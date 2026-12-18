@@ -1,0 +1,15 @@
+langchain
+langchain-core
+langchain-groq
+streamlit
+newsapi-python
+python-dotenv
+pandas
+plotly
+vaderSentiment
+yfinance
+scikit-learn
+pytest
+reportlab
+openpyxl
+pypdf
