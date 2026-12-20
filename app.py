@@ -1,7 +1,24 @@
 # EquityIntel AI - multi-page research workspace. Run: streamlit run app.py
+import sys
 from datetime import date, timedelta
+from pathlib import Path
 
 import streamlit as st
+
+# Make `config` and `src` importable on any host (Streamlit Cloud, Docker, IDEs), and fail with a
+# readable message if part of the project was not uploaded to the repository.
+ROOT = Path(__file__).resolve().parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+_REQUIRED = ["config.py", "langchain_config.py", "src/__init__.py", "src/analytics/__init__.py",
+             "src/analytics/live.py", "src/utils/logger.py", "pages/research.py", "requirements.txt"]
+_absent = [f for f in _REQUIRED if not (ROOT / f).exists()]
+if _absent:
+    st.error("**Deployment problem:** these project files are missing from the repository: "
+             + ", ".join(f"`{f}`" for f in _absent)
+             + ". Upload the **whole project folder** (including `src/`, `pages/` and `.streamlit/`) "
+               "to GitHub, then reboot the app.")
+    st.stop()
 
 from config import DEVELOPER_NAME, DEVELOPER_TITLE, get_settings
 from uuid import uuid4
@@ -12,7 +29,7 @@ from src.utils import health
 from src.ui.theme import credit_footer, inject_css, ticker_strip
 from src.utils.logger import get_logger, log_event, set_context
 
-st.set_page_config(page_title="NewsResearchIntel AI", page_icon="📈", layout="wide")
+st.set_page_config(page_title="EquityIntel AI", page_icon="📈", layout="wide")
 inject_css()
 
 settings = get_settings()

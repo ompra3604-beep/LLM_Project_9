@@ -1,4 +1,4 @@
-# NewsReasearchIntel AI - Equity Research News Tool
+# EquityIntel AI - Equity Research News Tool
 
 > Developed by **Om Prakash**, Data Science & AI Engineer
 
@@ -21,10 +21,8 @@ python -m pip install -r requirements.txt
 ## API configuration
 Edit `.env` (git-ignored; `.env.example` is the committed template):
 ```
-GROQ_API_KEY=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
-       # https://console.groq.com/keys
-NEWS_API_KEY=490a2890d6b24680bf2484a0704493c7
-         # https://newsapi.org/
+GROQ_API_KEY=your-groq-api-key        # https://console.groq.com/keys
+NEWS_API_KEY=your-newsapi-key         # https://newsapi.org/
 GROQ_MODEL=llama-3.3-70b-versatile    # pick a model available to your Groq account (console.groq.com/docs/models)
 ```
 Optional: `LLM_TEMPERATURE`, `NEWS_PAGE_SIZE`, `LOG_LEVEL`, `LOG_QUERIES=false`, `APP_PASSWORD` (adds a passcode login).

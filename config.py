@@ -37,8 +37,8 @@ class Settings:
 
 def get_settings() -> Settings:
     return Settings(
-        groq_api_key=os.getenv("GROQ_API_KEY", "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"),
-        news_api_key=os.getenv("NEWS_API_KEY", "490a2890d6b24680bf2484a0704493c7"),
+        groq_api_key=os.getenv("GROQ_API_KEY", ""),
+        news_api_key=os.getenv("NEWS_API_KEY", ""),
         groq_model=os.getenv("GROQ_MODEL", "llama-3.3-70b-versatile"),
         temperature=float(os.getenv("LLM_TEMPERATURE", "0.2")),
         page_size=int(os.getenv("NEWS_PAGE_SIZE", "10")),
